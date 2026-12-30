@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScaleUp Digital | Digital Marketing Practice Lab</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons for crisp UI graphics -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070F22',
+                            900: '#0B1733', // Primary Brand Deep Navy
+                            800: '#13244D',
+                            700: '#1C336B',
+                        },
+                        gold: {
+                            400: '#E5C57B',
+                            500: '#D4AF67', // Primary Accent Gold
+                            600: '#B8924A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle custom scrollbar for the Pixel Event Tester panel */
+        .event-log-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .event-log-scroll::-webkit-scrollbar-track {
+            background: #070F22;
+        }
+        .event-log-scroll::-webkit-scrollbar-thumb {
+            background: #1C336B;
+            border-radius: 9999px;
+        }
+        .event-log-scroll::-webkit-scrollbar-thumb:hover {
+            background: #D4AF67;
+        }
+
+        /* Pulse animation for the live tracking indicator dot */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+        .live-dot {
+            animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+
+    <!-- ================================================================= -->
+    <!-- PASTE META PIXEL CODE HERE (Meta Events Manager -> Connect Data)  -->
+    <!-- Example:                                                          -->
+    <!-- <script>                                                          -->
+    <!--   !function(f,b,e,v,n,t,s){...}(window, document,'script',...);   -->
+    <!--   fbq('init', 'YOUR_PIXEL_ID');                                   -->
+    <!--   fbq('track', 'PageView');                                       -->
+    <!-- </script>                                                         -->
+    <!-- ================================================================= -->
+
+
+    <!-- ================================================================= -->
+    <!-- PASTE GOOGLE TAG (GTM / GA4) CODE HERE                            -->
+    <!-- Example:                                                          -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXX"></script> -->
+    <!-- <script>                                                          -->
+    <!--   window.dataLayer = window.dataLayer || [];                      -->
+    <!--   function gtag(){dataLayer.push(arguments);}                     -->
+    <!--   gtag('js', new Date());                                         -->
+    <!--   gtag('config', 'G-XXXXXX');                                     -->
+    <!-- </script>                                                         -->
+    <!-- ================================================================= -->
+
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group" onclick="trackCustomEvent('ViewContent', {content_name: 'Logo Click', content_category: 'Navigation'})">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-md shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-chart-line text-navy-900 text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-white font-extrabold text-xl tracking-tight">ScaleUp<span class="text-gold-500">Digital</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-400 -mt-1">Practice Lab</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-slate-300 hover:text-gold-400 text-sm font-medium transition-colors" onclick="trackCustomEvent('ViewContent', {content_name: 'Features Section Nav'})">Features</a>
+                    <a href="#curriculum" class="text-slate-300 hover:text-gold-400 text-sm font-medium transition-colors" onclick="trackCustomEvent('ViewContent', {content_name: 'Curriculum Section Nav'})">Curriculum</a>
+                    <a href="#testimonials" class="text-slate-300 hover:text-gold-400 text-sm font-medium transition-colors" onclick="trackCustomEvent('ViewContent', {content_name: 'Testimonials Section Nav'})">Testimonials</a>
+                    <a href="#lead-form" class="text-slate-300 hover:text-gold-400 text-sm font-medium transition-colors" onclick="trackCustomEvent('ViewContent', {content_name: 'Lead Form Nav'})">Free Workshop</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#lead-form" 
+                       onclick="trackCustomEvent('InitiateCheckout', {content_name: 'Header Enroll Free CTA', value: 0, currency: 'USD'})"
+                       class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-gold-500/20 transition-all hover:-translate-y-0.5">
+                        <span>Enroll Free</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-navy-900 text-white overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(212,175,103,0.14),_transparent_45%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(28,51,107,0.6),_transparent_50%)]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-gold-500 live-dot"></span>
+                        Interactive Tracking Sandbox • Meta & GA4 Ready
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Master Paid Ads, <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600">Custom Audiences</span> & Lead Gen Funnels
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                        A live, hands-on practice landing page built for Digital Marketing students. Test your Meta Pixel, trigger real conversion events, build Lookalike Audiences, and deploy straight to GitHub Pages.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#lead-form" 
+                           onclick="trackCustomEvent('ViewContent', {content_name: 'Hero Primary CTA - Get Free Workshop'})"
+                           class="inline-flex justify-center items-center gap-2.5 bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold px-8 py-4 rounded-xl shadow-lg shadow-gold-500/25 transition-all hover:-translate-y-0.5 text-base">
+                            <i class="fa-solid fa-rocket"></i>
+                            Get Free Workshop
+                        </a>
+                        <a href="#curriculum" 
+                           onclick="trackCustomEvent('ViewContent', {content_name: 'Hero Secondary CTA - View Syllabus'})"
+                           class="inline-flex justify-center items-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all text-base">
+                            <i class="fa-solid fa-book-open text-gold-400"></i>
+                            View Syllabus
+                        </a>
+                    </div>
+
+                    <!-- Mini Social Proof Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg">
+                        <div>
+                            <p class="text-2xl font-extrabold text-white">12+</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Live Event Triggers</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-gold-400">100%</p>
+                            <p class="text-xs text-slate-400 mt-0.5">GitHub Pages Ready</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-white">GA4</p>
+                            <p class="text-xs text-slate-400 mt-0.5">& Meta Pixel Friendly</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Meta Pixel ID Quick-Test Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-800/80 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-code text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-bold text-base">Pixel Setup Sandbox</h3>
+                                    <p class="text-xs text-slate-400">Paste your ID to simulate live tracking</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-semibold">Active</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="demo-pixel-id" class="block text-xs font-medium text-slate-300 mb-1.5">Your Meta Pixel ID (Practice)</label>
+                                <input id="demo-pixel-id" type="text" placeholder="e.g., 123456789012345" 
+                                       class="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition">
+                            </div>
+
+                            <button onclick="saveDemoPixelId()" 
+                                    class="w-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plug text-gold-400"></i>
+                                Connect Simulator ID
+                            </button>
+
+                            <div class="pt-4 border-t border-white/10">
+                                <p class="text-xs text-slate-400 mb-3 font-medium">Trigger Quick Test Events:</p>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button onclick="trackCustomEvent('ViewContent', {content_name: 'Course Brochure', value: 0})"
+                                            class="bg-navy-900 hover:bg-navy-700 border border-white/10 text-slate-200 text-xs font-medium py-2.5 px-3 rounded-lg transition text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-eye text-blue-400"></i> ViewContent
+                                    </button>
+                                    <button onclick="trackCustomEvent('AddToCart', {content_name: 'Pro Marketing Bundle', value: 49, currency: 'USD'})"
+                                            class="bg-navy-900 hover:bg-navy-700 border border-white/10 text-slate-200 text-xs font-medium py-2.5 px-3 rounded-lg transition text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-cart-plus text-gold-400"></i> AddToCart
+                                    </button>
+                                    <button onclick="trackCustomEvent('Lead', {content_name: 'Quick Sandbox Lead', source: 'Hero Card'})"
+                                            class="bg-navy-900 hover:bg-navy-700 border border-white/10 text-slate-200 text-xs font-medium py-2.5 px-3 rounded-lg transition text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-user-plus text-emerald-400"></i> Lead
+                                    </button>
+                                    <button onclick="trackCustomEvent('CompleteRegistration', {content_name: 'Workshop Seat Reserved'})"
+                                            class="bg-navy-900 hover:bg-navy-700 border border-white/10 text-slate-200 text-xs font-medium py-2.5 px-3 rounded-lg transition text-left flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-check text-purple-400"></i> Registration
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p id="pixel-status-msg" class="text-[11px] text-slate-400 text-center pt-1">
+                                Tip: Open the <strong class="text-gold-400">Pixel Event Tester</strong> bar at bottom-right to watch logs live.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEY FEATURES / BENEFITS GRID ==================== -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Practical Skills</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">What You Will Practice On This Page</h2>
+                <p class="text-slate-600 mt-4">Every button, scroll milestone, and form submission is engineered to help you master real-world performance marketing.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1: Meta Ads -->
+                <div class="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-gold-500/50 rounded-2xl p-6 transition-all hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                     onclick="trackCustomEvent('ViewContent', {content_name: 'Feature Card: Meta Ads'})">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-meta text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">Meta Ads Campaigns</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Connect your live Meta Pixel, verify domains on GitHub Pages, and optimize campaigns for Lead & Registration events.
+                    </p>
+                </div>
+
+                <!-- Feature 2: Audience Targeting -->
+                <div class="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-gold-500/50 rounded-2xl p-6 transition-all hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                     onclick="trackCustomEvent('ViewContent', {content_name: 'Feature Card: Audience Targeting'})">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-users-viewfinder text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">Audience Targeting</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Build Custom Audiences from visitors who scrolled 50% or clicked buttons, then scale with 1%–5% Lookalike Audiences.
+                    </p>
+                </div>
+
+                <!-- Feature 3: Analytics -->
+                <div class="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-gold-500/50 rounded-2xl p-6 transition-all hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                     onclick="trackCustomEvent('ViewContent', {content_name: 'Feature Card: Analytics'})">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chart-pie text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">GA4 & Event Analytics</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Practice Google Tag Manager (GTM) triggers, UTM tracking parameters, and measuring real-time funnel drop-offs.
+                    </p>
+                </div>
+
+                <!-- Feature 4: Funnel Building -->
+                <div class="group bg-slate-50 hover:bg-white border border-slate-200 hover:border-gold-500/50 rounded-2xl p-6 transition-all hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                     onclick="trackCustomEvent('ViewContent', {content_name: 'Feature Card: Funnel Building'})">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-filter-circle-dollar text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-900 mb-2">Funnel Building</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Understand the complete journey from Awareness (`PageView`) to Consideration (`ViewContent`) to Conversion (`Lead`).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CURRICULUM / AUDIENCE LAB SECTION ==================== -->
+    <section id="curriculum" class="py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Practice Roadmap</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2 leading-tight">
+                        4-Step Digital Marketing Lab Syllabus
+                    </h2>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Follow this exact sequence after uploading this file to your GitHub repository and enabling GitHub Pages.
+                    </p>
+                    <a href="#lead-form" 
+                       onclick="trackCustomEvent('ViewContent', {content_name: 'Syllabus Download CTA'})"
+                       class="mt-8 inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-md">
+                        <span>Start Practice Workshop</span>
+                        <i class="fa-solid fa-arrow-down text-gold-400 text-sm"></i>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- Step 1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex gap-5 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 font-extrabold flex items-center justify-center shrink-0">01</div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-lg">Install Meta Pixel & Google Tag</h3>
+                            <p class="text-slate-600 text-sm mt-1">Paste your tracking codes inside the clearly marked comments in the HTML <code class="bg-slate-100 text-navy-800 px-1.5 py-0.5 rounded text-xs">&lt;head&gt;</code> section and verify using Meta Pixel Helper Chrome extension.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex gap-5 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 font-extrabold flex items-center justify-center shrink-0">02</div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-lg">Create Website Custom Audiences</h3>
+                            <p class="text-slate-600 text-sm mt-1">Segment visitors who fire <code class="bg-slate-100 text-navy-800 px-1.5 py-0.5 rounded text-xs">ScrollDepth 50%</code> or <code class="bg-slate-100 text-navy-800 px-1.5 py-0.5 rounded text-xs">ViewContent</code> to run high-converting retargeting ads.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex gap-5 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 font-extrabold flex items-center justify-center shrink-0">03</div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-lg">Generate High-Intent Lead Events</h3>
+                            <p class="text-slate-600 text-sm mt-1">Submit the Lead Generation form below to trigger the standard <code class="bg-slate-100 text-navy-800 px-1.5 py-0.5 rounded text-xs">Lead</code> event and display the Thank You state.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex gap-5 items-start">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 font-extrabold flex items-center justify-center shrink-0">04</div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-lg">Build 1% Lookalike Audiences</h3>
+                            <p class="text-slate-600 text-sm mt-1">Use your <code class="bg-slate-100 text-navy-800 px-1.5 py-0.5 rounded text-xs">Lead</code> Custom Audience as a seed list in Meta Ads Manager to find new prospects similar to your best leads.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LEAD GENERATION FORM SECTION ==================== -->
+    <section id="lead-form" class="py-20 bg-navy-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(212,175,103,0.08),_transparent_60%)]"></div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-12">
+                <!-- Left Info Panel -->
+                <div class="md:col-span-5 bg-navy-800 text-white p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            Free Practice Form
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+                            Test Your Lead Gen Funnel Now
+                        </h2>
+                        <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                            Fill out this form to simulate a real lead capture. Submitting automatically fires a <span class="text-gold-400 font-semibold">Lead</span> conversion event and opens a Thank You confirmation modal.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 space-y-3 text-sm text-slate-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-gold-400"></i>
+                            <span>Triggers Meta <code class="text-white text-xs">fbq('track', 'Lead')</code></span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-gold-400"></i>
+                            <span>Triggers GA4 <code class="text-white text-xs">generate_lead</code></span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-check-circle text-gold-400"></i>
+                            <span>Logs instantly in Event Tester</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Panel -->
+                <div class="md:col-span-7 p-8 sm:p-10">
+                    <form id="marketing-lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-5">
+                        <div>
+                            <label for="lead-name" class="block text-sm font-semibold text-navy-900 mb-1.5">Full Name</label>
+                            <input type="text" id="lead-name" required placeholder="Ali Ahmed"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition">
+                        </div>
+
+                        <div>
+                            <label for="lead-email" class="block text-sm font-semibold text-navy-900 mb-1.5">Email Address</label>
+                            <input type="email" id="lead-email" required placeholder="ali@example.com"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition">
+                        </div>
+
+                        <div>
+                            <label for="lead-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">Phone / WhatsApp Number</label>
+                            <input type="tel" id="lead-phone" required placeholder="+92 300 1234567"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition">
+                        </div>
+
+                        <div>
+                            <label for="lead-interest" class="block text-sm font-semibold text-navy-900 mb-1.5">Select Your Interest</label>
+                            <select id="lead-interest" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 text-sm bg-white focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 transition">
+                                <option value="" disabled selected>Choose a specialization...</option>
+                                <option value="Social Media Marketing">Social Media Marketing</option>
+                                <option value="Meta Ads">Meta Ads</option>
+                                <option value="Google Ads">Google Ads</option>
+                                <option value="SEO">SEO</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold py-4 rounded-xl shadow-lg shadow-gold-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                            <span>Claim Free Workshop Seat</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+
+                        <p class="text-[11px] text-slate-500 text-center">
+                            No real data is sent to any external server. This form is strictly for tracking practice.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS SECTION ==================== -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest">Student Stories</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">Trusted by Aspiring Media Buyers</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex text-gold-500 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                        "Deploying this page on GitHub Pages finally made Meta Pixel events click for me. I tested my first Custom Audience and Lookalike Audience without spending a dollar on web hosting."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">SA</div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Sana Ali</h4>
+                            <p class="text-xs text-slate-500">Performance Marketing Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex text-gold-500 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                        "The built-in Pixel Event Tester bar is genius! Watching `ScrollDepth 50%` and `Lead` events appear live while clicking around helped me understand conversion funnels immediately."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">HR</div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Hamza Raza</h4>
+                            <p class="text-xs text-slate-500">Freelance Meta Ads Specialist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex text-gold-500 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                        "Clean SaaS design that actually converts. I customized the brand name and used it as a live portfolio project during my agency interview."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">ZK</div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Zainab Khan</h4>
+                            <p class="text-xs text-slate-500">Digital Marketing Intern</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-gold-500"></i>
+                <span class="text-white font-bold">ScaleUp<span class="text-gold-500">Digital</span></span>
+                <span class="text-xs text-slate-500 ml-2">© 2026 Practice Lab</span>
+            </div>
+            <p class="text-xs text-center sm:text-right">
+                Built for practicing Meta Pixel, GA4, Custom Audiences & Lead Generation on GitHub Pages.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== THANK YOU MODAL (CONVERSION STATE) ==================== -->
+    <div id="thank-you-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl transform transition-all border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-circle-check text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-navy-900">Lead Captured!</h3>
+            <p class="text-slate-600 text-sm mt-2">
+                Thank you, <span id="modal-lead-name" class="font-bold text-navy-900">Student</span>! Your interest in <span id="modal-lead-interest" class="font-bold text-gold-600">Digital Marketing</span> has been recorded.
+            </p>
+
+            <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-3 text-left text-xs font-mono text-navy-900">
+                <div class="text-emerald-600 font-bold mb-1">✓ Conversion Events Fired:</div>
+                <div>• fbq('track', 'Lead')</div>
+                <div>• gtag('event', 'generate_lead')</div>
+            </div>
+
+            <button onclick="closeThankYouModal()" 
+                    class="mt-6 w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl transition">
+                Back to Practice Lab
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING PIXEL EVENT TESTER PANEL ==================== -->
+    <div id="event-tester-widget" class="fixed bottom-4 right-4 z-50 flex flex-col items-end">
+        <!-- Collapsible Log Window -->
+        <div id="event-tester-panel" class="hidden w-80 sm:w-96 bg-navy-950 border border-gold-500/40 rounded-2xl shadow-2xl overflow-hidden mb-3">
+            <!-- Panel Header -->
+            <div class="bg-navy-900 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+                    <span class="text-white font-bold text-sm">Pixel Event Tester</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearEventLogs()" class="text-[11px] text-slate-400 hover:text-gold-400 transition px-2 py-1 rounded">
+                        Clear
+                    </button>
+                    <button onclick="toggleEventTester()" class="text-slate-400 hover:text-white transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Pixel Indicator -->
+            <div class="bg-navy-800/60 px-4 py-2 text-[11px] text-slate-300 flex items-center justify-between border-b border-white/5">
+                <span>Simulator ID: <strong id="active-pixel-display" class="text-gold-400">DEMO-MODE</strong></span>
+                <span id="event-counter" class="bg-white/10 px-2 py-0.5 rounded-full text-white font-semibold">0 events</span>
+            </div>
+
+            <!-- Log Feed -->
+            <div id="event-log-list" class="event-log-scroll max-h-64 overflow-y-auto p-3 space-y-2 text-xs font-mono">
+                <!-- Live events injected here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Floating Toggle Button -->
+        <button onclick="toggleEventTester()" 
+                class="bg-navy-900 hover:bg-navy-800 text-white border border-gold-500/50 shadow-2xl rounded-full px-5 py-3 flex items-center gap-2.5 transition-all hover:scale-105">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+            <span class="font-bold text-sm">Pixel Event Tester</span>
+            <span id="badge-count" class="bg-gold-500 text-navy-900 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+    </div>
+
+    <!-- ==================== JAVASCRIPT TRACKING & SIMULATOR LOGIC ==================== -->
+    <script>
+        // State for the Pixel Event Tester simulator
+        let eventCount = 0;
+        let scroll50Fired = false;
+        let scroll90Fired = false;
+        let activePixelId = 'DEMO-MODE';
+
+        /**
+         * Core tracking helper function.
+         * Logs events to the visual "Pixel Event Tester" panel AND safely triggers
+         * real Meta Pixel (fbq) / Google Analytics (gtag) if installed in <head>.
+         */
+        function trackCustomEvent(eventName, params = {}) {
+            eventCount++;
+            const timestamp = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            // ---------------------------------------------------------
+            // 1. REAL META PIXEL TRIGGER (Auto-runs when code is added)
+            // ---------------------------------------------------------
+            if (typeof window.fbq === 'function') {
+                window.fbq('track', eventName, params);
+            }
+
+            // ---------------------------------------------------------
+            // 2. REAL GOOGLE TAG / GA4 TRIGGER (Auto-runs when added)
+            // ---------------------------------------------------------
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params);
+            }
+
+            // 3. Log to the built-in visual simulator
+            const logList = document.getElementById('event-log-list');
+            const entry = document.createElement('div');
+            entry.className = 'bg-navy-900/90 border border-white/10 rounded-lg p-2.5 text-slate-200';
+
+            // Pick badge color based on event type
+            let badgeColor = 'text-blue-400';
+            if (eventName === 'Lead' || eventName === 'CompleteRegistration') badgeColor = 'text-emerald-400';
+            if (eventName.includes('Scroll')) badgeColor = 'text-gold-400';
+            if (eventName === 'AddToCart' || eventName === 'InitiateCheckout') badgeColor = 'text-purple-400';
+
+            const paramString = Object.keys(params).length > 0 
+                ? `<div class="text-[10px] text-slate-400 mt-1 break-all">${JSON.stringify(params)}</div>` 
+                : '';
+
+            entry.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-bold ${badgeColor}">${eventName}</span>
+                    <span class="text-[10px] text-slate-500">${timestamp}</span>
+                </div>
+                ${paramString}
+            `;
+
+            // Add newest log at the top
+            logList.prepend(entry);
+
+            // Update counters
+            document.getElementById('event-counter').textContent = `${eventCount} event${eventCount === 1 ? '' : 's'}`;
+            document.getElementById('badge-count').textContent = eventCount;
+        }
+
+        /**
+         * Toggle visibility of the floating Pixel Event Tester panel.
+         */
+        function toggleEventTester() {
+            const panel = document.getElementById('event-tester-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        /**
+         * Clear all logged events from the simulator panel.
+         */
+        function clearEventLogs() {
+            document.getElementById('event-log-list').innerHTML = '';
+            eventCount = 0;
+            document.getElementById('event-counter').textContent = '0 events';
+            document.getElementById('badge-count').textContent = '0';
+        }
+
+        /**
+         * Save a practice Meta Pixel ID into the simulator UI.
+         */
+        function saveDemoPixelId() {
+            const input = document.getElementById('demo-pixel-id');
+            const val = input.value.trim();
+            const statusMsg = document.getElementById('pixel-status-msg');
+
+            if (!val) {
+                statusMsg.innerHTML = '<span class="text-rose-400">Please enter a numeric Pixel ID first.</span>';
+                return;
+            }
+
+            activePixelId = val;
+            document.getElementById('active-pixel-display').textContent = activePixelId;
+            statusMsg.innerHTML = `<span class="text-emerald-400">Connected simulator to ID: <strong>${activePixelId}</strong></span>`;
+            
+            trackCustomEvent('PixelConnected', { pixel_id: activePixelId, mode: 'Simulator' });
+        }
+
+        /**
+         * Handle Lead Generation form submission and show Thank You modal.
+         */
+        function handleLeadSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('lead-name').value.trim();
+            const email = document.getElementById('lead-email').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            const interest = document.getElementById('lead-interest').value;
+
+            // Fire Meta Pixel 'Lead' event
+            trackCustomEvent('Lead', {
+                content_name: 'Free Workshop Lead Form',
+                content_category: interest,
+                currency: 'USD',
+                value: 0
+            });
+
+            // Fire secondary 'CompleteRegistration' event for practice
+            trackCustomEvent('CompleteRegistration', {
+                content_name: interest,
+                status: 'confirmed'
+            });
+
+            // Populate and display Thank You Modal
+            document.getElementById('modal-lead-name').textContent = name;
+            document.getElementById('modal-lead-interest').textContent = interest;
+            const modal = document.getElementById('thank-you-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Reset the form cleanly
+            document.getElementById('marketing-lead-form').reset();
+        }
+
+        /**
+         * Close the Thank You Modal.
+         */
+        function closeThankYouModal() {
+            const modal = document.getElementById('thank-you-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * Scroll Depth Listener (Great for practicing Engagement Custom Audiences).
+         */
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight <= 0) return;
+
+            const scrollPercent = Math.round((scrollTop / docHeight) * 100);
+
+            if (scrollPercent >= 50 && !scroll50Fired) {
+                scroll50Fired = true;
+                trackCustomEvent('ScrollDepth 50%', { page_section: 'Mid Page' });
+            }
+            if (scrollPercent >= 90 && !scroll90Fired) {
+                scroll90Fired = true;
+                trackCustomEvent('ScrollDepth 90%', { page_section: 'Bottom Page' });
+            }
+        });
+
+        /**
+         * Fire initial PageView event on page load.
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            trackCustomEvent('PageView', {
+                page_title: document.title,
+                page_path: window.location.pathname || '/index.html'
+            });
+        });
+    </script>
+</body>
+</html>
